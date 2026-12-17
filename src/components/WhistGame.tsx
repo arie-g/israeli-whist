@@ -165,6 +165,13 @@ export function WhistGame() {
   const t = TRANSLATIONS[lang];
   const isRtl = lang === "he";
 
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = isRtl ? "rtl" : "ltr";
+    }
+  }, [lang, isRtl]);
+
   const humanHand = state.hands[0];
   const isHumanPlayTurn = state.phase === "playing" && state.currentTurn === 0;
   const legalCardIds = useMemo(() => {

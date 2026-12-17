@@ -23,7 +23,7 @@ import {
 export const DEFAULT_SETTINGS: GameSettings = {
   matchLength: 8,
   speed: "normal",
-  language: "en",
+  language: "he",
   soundEnabled: true,
 };
 

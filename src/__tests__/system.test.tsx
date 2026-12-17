@@ -22,57 +22,61 @@ describe("Israeli Whist system tests", () => {
     vi.restoreAllMocks();
   });
 
-  it("renders setup screen, toggles English <-> Hebrew RTL, and starts a 4-round Fast match", () => {
+  it("renders setup screen in Hebrew RTL by default, toggles to English LTR and back, and starts a 4-round Fast match", () => {
     render(<WhistGame />);
 
-    expect(screen.getByText("Israeli Whist")).toBeInTheDocument();
-
-    // Toggle to Hebrew
-    fireEvent.click(screen.getByRole("button", { name: "עברית" }));
     expect(screen.getByText("ויסט ישראלי")).toBeInTheDocument();
-    const rootDiv = screen.getByText("ויסט ישראלי").closest("[dir]");
-    expect(rootDiv).toHaveAttribute("dir", "rtl");
+    const initialRoot = screen.getByText("ויסט ישראלי").closest("[dir]");
+    expect(initialRoot).toHaveAttribute("dir", "rtl");
+    expect(document.documentElement.lang).toBe("he");
+    expect(document.documentElement.dir).toBe("rtl");
 
-    // Toggle back to English
+    // Toggle to English
     fireEvent.click(screen.getByRole("button", { name: "English" }));
     expect(screen.getByText("Israeli Whist")).toBeInTheDocument();
+    const enRoot = screen.getByText("Israeli Whist").closest("[dir]");
+    expect(enRoot).toHaveAttribute("dir", "ltr");
+    expect(document.documentElement.lang).toBe("en");
+    expect(document.documentElement.dir).toBe("ltr");
+
+    // Toggle back to Hebrew
+    fireEvent.click(screen.getByRole("button", { name: "עברית" }));
+    expect(screen.getByText("ויסט ישראלי")).toBeInTheDocument();
 
     // Select 4 Rounds and Fast speed, then start
-    fireEvent.click(screen.getByRole("button", { name: "4 Rounds" }));
-    fireEvent.click(screen.getByRole("button", { name: "Fast" }));
+    fireEvent.click(screen.getByRole("button", { name: "4 סיבובים" }));
+    fireEvent.click(screen.getByRole("button", { name: "מהירה" }));
     fireEvent.click(
-      screen.getByRole("button", { name: /Deal & Start Match/i })
+      screen.getByRole("button", { name: /חלק קלפים והתחל/i })
     );
 
-    expect(screen.getByText("Round 1/4")).toBeInTheDocument();
-    expect(screen.getByText("Phase 1: Trump Auction")).toBeInTheDocument();
+    expect(screen.getByText("סיבוב 1/4")).toBeInTheDocument();
+    expect(screen.getByText("שלב 1: מכרז השליט")).toBeInTheDocument();
     expect(screen.getByLabelText("Your hand").children).toHaveLength(13);
   });
 
   it("enforces Phase 1 auction overbids and transitions to Phase 2 contract bidding", () => {
     render(<WhistGame />);
-    fireEvent.click(screen.getByRole("button", { name: "Fast" }));
+    fireEvent.click(screen.getByRole("button", { name: "מהירה" }));
     fireEvent.click(
-      screen.getByRole("button", { name: /Deal & Start Match/i })
+      screen.getByRole("button", { name: /חלק קלפים והתחל/i })
     );
 
     // Human speaks first in Round 1: bid 6 Spades
-    fireEvent.click(screen.getByRole("button", { name: "Spades ♠" }));
-    fireEvent.click(screen.getByRole("button", { name: /Place Bid \(6 ♠\)/i }));
+    fireEvent.click(screen.getByRole("button", { name: "עלה ♠" }));
+    fireEvent.click(screen.getByRole("button", { name: /אשר הכרזה \(6 ♠\)/i }));
 
     // Advance AI turns until Phase 2 starts (or if an AI outbids, respond until Phase 2)
     for (let i = 0; i < 20; i++) {
-      if (screen.queryByText("Phase 2: Contract Declarations")) break;
-      const passBtn = screen.queryByRole("button", { name: "Pass" });
+      if (screen.queryByText("שלב 2: הצהרת לקיחות")) break;
+      const passBtn = screen.queryByRole("button", { name: "פאס" });
       if (passBtn) {
         fireEvent.click(passBtn);
       }
       advanceTimers(200);
     }
 
-    expect(
-      screen.getByText("Phase 2: Contract Declarations")
-    ).toBeInTheDocument();
+    expect(screen.getByText("שלב 2: הצהרת לקיחות")).toBeInTheDocument();
   });
 
   it("enforces 13-sum restriction when human is the 4th contract bidder", () => {
@@ -94,51 +98,46 @@ describe("Israeli Whist system tests", () => {
 
     render(<WhistGame />);
     const resumeBtn = screen.getByRole("button", {
-      name: /Resume Saved Match/i,
+      name: /המשך משחק שמור/i,
     });
     fireEvent.click(resumeBtn);
 
     expect(
-      screen.getByText(/Last bidder rule: 2 is locked/i)
+      screen.getByText(/חוק המכריז האחרון: המספר 2 חסום/i)
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Declare Tricks 2" })
+      screen.getByRole("button", { name: "הצהר לקיחות 2" })
     ).toBeDisabled();
     expect(
-      screen.getByRole("button", { name: "Declare Tricks 1" })
+      screen.getByRole("button", { name: "הצהר לקיחות 1" })
     ).toBeEnabled();
 
-    fireEvent.click(screen.getByRole("button", { name: "Declare Tricks 1" }));
-    // Total bids = 6 + 3 + 2 + 1 = 12 -> UNDER (12/13)
-    expect(screen.getByText(/UNDER \(12\/13\)/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "הצהר לקיחות 1" }));
+    // Total bids = 6 + 3 + 2 + 1 = 12 -> אנדר (12/13)
+    expect(screen.getByText(/אנדר \(12\/13\)/i)).toBeInTheDocument();
   });
 
   it("plays a complete 13-trick round, opens Round Summary, and advances to Round 2", () => {
     render(<WhistGame />);
-    fireEvent.click(screen.getByRole("button", { name: "4 Rounds" }));
-    fireEvent.click(screen.getByRole("button", { name: "Fast" }));
+    fireEvent.click(screen.getByRole("button", { name: "4 סיבובים" }));
+    fireEvent.click(screen.getByRole("button", { name: "מהירה" }));
     fireEvent.click(
-      screen.getByRole("button", { name: /Deal & Start Match/i })
+      screen.getByRole("button", { name: /חלק קלפים והתחל/i })
     );
 
     let safety = 0;
-    while (!screen.queryByRole("dialog", { name: /Round 1 Summary/i })) {
+    while (!screen.queryByRole("dialog", { name: /סיכום סיבוב 1/i })) {
       safety++;
       if (safety > 300) {
         throw new Error("Timed out waiting for Round 1 Summary");
       }
 
       // If human needs to act in Phase 1 auction, bid 6 Clubs once or pass
-      const passBtn = screen.queryByRole("button", { name: "Pass" });
+      const passBtn = screen.queryByRole("button", { name: "פאס" });
       if (passBtn) {
-        const bidBtn = screen.queryByRole("button", { name: /Place Bid/i });
-        if (bidBtn && !screen.queryByText(/Highest Bid/i)?.parentElement?.textContent?.includes("You")) {
-          // If nobody has bid yet, place minimum bid so auction finishes instead of endless redeals
-          if (screen.queryByText("Opening bid (min 6)")) {
-            fireEvent.click(bidBtn);
-          } else {
-            fireEvent.click(passBtn);
-          }
+        const bidBtn = screen.queryByRole("button", { name: /אשר הכרזה/i });
+        if (bidBtn && screen.queryByText("פתיחה (מינימום 6)")) {
+          fireEvent.click(bidBtn);
         } else {
           fireEvent.click(passBtn);
         }
@@ -148,7 +147,7 @@ describe("Israeli Whist system tests", () => {
 
       // If human needs to declare in Phase 2 contract bidding, click first enabled contract button
       const declareBtns = screen.queryAllByRole("button", {
-        name: /^Declare Tricks \d+$/,
+        name: /^הצהר לקיחות \d+$/,
       });
       if (declareBtns.length > 0) {
         const enabledDeclare = declareBtns.find(
@@ -162,7 +161,7 @@ describe("Israeli Whist system tests", () => {
       }
 
       // If human needs to play a card in Phase 3, verify hand & click first legal card
-      if (screen.queryByText("Your turn")) {
+      if (screen.queryByText("תורך")) {
         const handContainer = screen.getByLabelText("Your hand");
         const cards = within(handContainer).getAllByRole("button");
         const enabledCard = cards.find(
@@ -178,35 +177,37 @@ describe("Israeli Whist system tests", () => {
     }
 
     const summaryDialog = screen.getByRole("dialog", {
-      name: /Round 1 Summary/i,
+      name: /סיכום סיבוב 1/i,
     });
     expect(summaryDialog).toBeInTheDocument();
 
     // Advance to Round 2
     fireEvent.click(
-      within(summaryDialog).getByRole("button", { name: /Deal Next Round/i })
+      within(summaryDialog).getByRole("button", { name: /חלק סיבוב הבא/i })
     );
-    expect(screen.getByText("Round 2/4")).toBeInTheDocument();
+    expect(screen.getByText("סיבוב 2/4")).toBeInTheDocument();
 
     // Verify Scoreboard & Rules modals open and close cleanly
-    fireEvent.click(screen.getByRole("button", { name: /Scoreboard/i }));
-    const scoreboard = screen.getByRole("dialog", { name: /Match Ledger/i });
+    fireEvent.click(screen.getByRole("button", { name: /לוח ניקוד/i }));
+    const scoreboard = screen.getByRole("dialog", {
+      name: /טבלת ניקוד מצטברת/i,
+    });
     expect(scoreboard).toBeInTheDocument();
     expect(within(scoreboard).getByText("#1")).toBeInTheDocument();
-    fireEvent.click(within(scoreboard).getByRole("button", { name: "Close" }));
+    fireEvent.click(within(scoreboard).getByRole("button", { name: "סגור" }));
     expect(
-      screen.queryByRole("dialog", { name: /Match Ledger/i })
+      screen.queryByRole("dialog", { name: /טבלת ניקוד מצטברת/i })
     ).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /Rules/i }));
+    fireEvent.click(screen.getByRole("button", { name: /חוקים/i }));
     const rules = screen.getByRole("dialog", {
-      name: /Israeli Whist — Rules & Scoring/i,
+      name: /ויסט ישראלי — חוקים וניקוד/i,
     });
     expect(rules).toBeInTheDocument();
-    fireEvent.click(within(rules).getByRole("button", { name: "Close" }));
+    fireEvent.click(within(rules).getByRole("button", { name: "סגור" }));
     expect(
       screen.queryByRole("dialog", {
-        name: /Israeli Whist — Rules & Scoring/i,
+        name: /ויסט ישראלי — חוקים וניקוד/i,
       })
     ).not.toBeInTheDocument();
   });

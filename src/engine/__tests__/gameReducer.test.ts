@@ -11,6 +11,10 @@ import {
 import { getLegalCards } from "../rules";
 
 describe("gameReducer state machine", () => {
+  it("defaults language to Hebrew", () => {
+    expect(DEFAULT_SETTINGS.language).toBe("he");
+  });
+
   it("handles all-pass redeal without incrementing roundNumber", () => {
     let state = startNewMatch(DEFAULT_SETTINGS);
     expect(state.roundNumber).toBe(1);
