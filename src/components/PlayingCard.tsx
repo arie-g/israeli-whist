@@ -13,7 +13,7 @@ export function SuitIcon({ suit, className = "w-4 h-4" }: SuitIconProps) {
   if (suit === "NT") {
     return (
       <span
-        className={`inline-flex items-center justify-center font-extrabold tracking-tight text-amber-300 ${className}`}
+        className={`inline-flex items-center justify-center font-extrabold tracking-tight text-sky-300 ${className}`}
       >
         NT
       </span>
@@ -87,13 +87,13 @@ export function PlayingCard({
     return (
       <div
         aria-hidden="true"
-        className={`${sizeClasses} relative overflow-hidden border border-amber-200/40 bg-gradient-to-br from-emerald-900 via-emerald-950 to-slate-950 shadow-md select-none ${className}`}
+        className={`${sizeClasses} relative overflow-hidden border border-emerald-200/35 bg-gradient-to-br from-emerald-900 via-emerald-950 to-slate-950 shadow-md select-none ${className}`}
       >
         <div
-          className="absolute inset-1 rounded-md border border-amber-400/35"
+          className="absolute inset-1 rounded-md border border-emerald-400/30"
           style={{
             backgroundImage:
-              "radial-gradient(circle at center, rgba(245, 196, 81, 0.16) 1px, transparent 1px)",
+              "radial-gradient(circle at center, rgba(110, 231, 183, 0.16) 1px, transparent 1px)",
             backgroundSize: "6px 6px",
           }}
         />
@@ -107,13 +107,13 @@ export function PlayingCard({
   const label = `${rankStr} of ${SUIT_LABEL[card.suit]}`;
 
   const interactiveClasses = playable
-    ? "cursor-pointer hover:-translate-y-3 hover:shadow-xl active:translate-y-0 ring-1 ring-amber-300/60 hover:ring-2 hover:ring-amber-300"
+    ? "cursor-pointer hover:-translate-y-3 hover:shadow-xl active:translate-y-0 ring-1 ring-emerald-300/70 hover:ring-2 hover:ring-emerald-300"
     : disabled
       ? "opacity-45 cursor-not-allowed saturate-75"
       : "cursor-default";
 
   const highlightClasses = highlighted
-    ? "ring-2 ring-amber-400 shadow-[0_0_18px_rgba(245,196,81,0.55)]"
+    ? "ring-2 ring-emerald-400 shadow-[0_0_18px_rgba(52,211,153,0.55)]"
     : "shadow-lg";
 
   const content = (
@@ -163,7 +163,7 @@ export function PlayingCard({
         aria-label={label}
         disabled={disabled}
         onClick={onClick}
-        className={`${sizeClasses} relative text-left transition-transform duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 ${interactiveClasses} ${className}`}
+        className={`${sizeClasses} relative text-left transition-transform duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 ${interactiveClasses} ${className}`}
       >
         {content}
       </button>

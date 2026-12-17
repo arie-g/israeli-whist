@@ -43,11 +43,11 @@ export function ContractPanel({
   return (
     <div
       dir={language === "he" ? "rtl" : "ltr"}
-      className="w-full max-w-md mx-auto rounded-2xl bg-slate-950/90 border border-amber-400/30 p-4 sm:p-5 shadow-2xl backdrop-blur-md animate-modal-pop"
+      className="w-full max-w-md mx-auto rounded-2xl bg-slate-950/90 border border-emerald-400/30 p-4 sm:p-5 shadow-2xl backdrop-blur-md animate-modal-pop"
     >
       <div className="flex items-start justify-between gap-3 mb-3">
         <div>
-          <h2 className="text-sm sm:text-base font-bold text-amber-300">
+          <h2 className="text-sm sm:text-base font-bold text-emerald-300">
             {t.phaseContractTitle}
           </h2>
           <p className="text-xs text-slate-300 mt-0.5">{t.phaseContractDesc}</p>
@@ -58,7 +58,7 @@ export function ContractPanel({
           <span className="inline-flex items-center justify-center w-5 h-5 rounded bg-white/95">
             <SuitIcon suit={trump} className="w-3.5 h-3.5" />
           </span>
-          <span className="text-xs font-bold text-amber-300">
+          <span className="text-xs font-bold text-emerald-300">
             {t.trumpShort[trump]}
           </span>
         </div>
@@ -75,7 +75,7 @@ export function ContractPanel({
               key={seat}
               className={`rounded-xl px-2 py-1.5 border text-center ${
                 isActive
-                  ? "border-amber-400 bg-amber-400/15"
+                  ? "border-emerald-400 bg-emerald-400/15"
                   : "border-white/10 bg-white/5"
               }`}
             >
@@ -86,7 +86,7 @@ export function ContractPanel({
                 {val !== null ? val : "—"}
               </div>
               {isDec && (
-                <div className="text-[9px] font-semibold text-amber-300">
+                <div className="text-[9px] font-semibold text-emerald-300">
                   {t.declarerTitle}
                 </div>
               )}
@@ -98,12 +98,12 @@ export function ContractPanel({
       <div className="flex items-center justify-between text-xs text-slate-300 mb-3 px-1">
         <span>
           {t.totalBidsLabel}:{" "}
-          <strong className="text-amber-300">{currentSum}</strong> / 13
+          <strong className="text-emerald-300">{currentSum}</strong> / 13
         </span>
       </div>
 
       {!isHumanTurn ? (
-        <div className="py-3 text-center text-sm text-amber-200 font-medium">
+        <div className="py-3 text-center text-sm text-emerald-200 font-medium">
           {t.waitingFor(t.players[currentTurn])}
         </div>
       ) : (
@@ -128,7 +128,7 @@ export function ContractPanel({
                   className={`py-2 rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-0.5 ${
                     isForbidden
                       ? "bg-rose-950/50 text-rose-400/50 border border-rose-500/20 cursor-not-allowed line-through"
-                      : "bg-white/10 hover:bg-amber-400 hover:text-slate-950 text-white border border-white/15 cursor-pointer"
+                      : "bg-white/10 hover:bg-emerald-400 hover:text-slate-950 text-white border border-white/15 cursor-pointer"
                   }`}
                 >
                   {num}

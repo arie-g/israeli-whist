@@ -28,7 +28,7 @@ export function LastTrickPopover({
       aria-label={t.modals.lastTrickTitle}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 backdrop-blur-sm p-4"
     >
-      <div className="w-full max-w-sm rounded-3xl bg-slate-950 border border-amber-400/30 shadow-2xl p-5 animate-modal-pop">
+      <div className="w-full max-w-sm rounded-3xl bg-slate-950 border border-emerald-400/30 shadow-2xl p-5 animate-modal-pop">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-base font-extrabold text-white">
             {t.modals.lastTrickTitle}
@@ -63,7 +63,7 @@ export function LastTrickPopover({
                 </div>
               ))}
             </div>
-            <div className="text-center text-xs font-bold text-amber-300 pt-1">
+            <div className="text-center text-xs font-bold text-emerald-300 pt-1">
               {t.trickWinnerBanner(t.players[lastTrick.winner])}
             </div>
           </div>

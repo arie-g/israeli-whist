@@ -6,7 +6,7 @@ import { Language, Seat } from "@/engine/types";
 import { TRANSLATIONS } from "@/lib/i18n";
 
 const SEAT_COLORS: Record<Seat, string> = {
-  0: "bg-amber-500 text-slate-950",
+  0: "bg-emerald-400 text-slate-950",
   1: "bg-sky-500 text-slate-950",
   2: "bg-rose-500 text-white",
   3: "bg-violet-500 text-white",
@@ -57,7 +57,7 @@ export function PlayerBadge({
   return (
     <div className="relative flex flex-col items-center gap-1 select-none">
       {speechBubble && (
-        <div className="mb-0.5 px-2.5 py-0.5 rounded-full text-xs font-bold tracking-wide bg-amber-300 text-slate-950 shadow-md animate-card-enter">
+        <div className="mb-0.5 px-2.5 py-0.5 rounded-full text-xs font-bold tracking-wide bg-white text-slate-950 shadow-md animate-card-enter">
           {speechBubble === "PASS" ? t.passLabel : speechBubble}
         </div>
       )}
@@ -65,7 +65,7 @@ export function PlayerBadge({
       <div
         className={`flex items-center gap-2.5 px-3 py-1.5 rounded-2xl border backdrop-blur-md transition-all ${
           isCurrentTurn
-            ? "bg-slate-900/95 border-amber-400 gold-ring"
+            ? "bg-slate-900/95 border-emerald-400 turn-ring"
             : isPassedInAuction
               ? "bg-slate-950/60 border-white/10 opacity-70"
               : "bg-slate-950/80 border-white/15"
@@ -82,7 +82,7 @@ export function PlayerBadge({
           {isDealer && (
             <span
               title="Dealer"
-              className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black flex items-center justify-center border border-slate-950"
+              className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-white text-slate-950 text-[10px] font-black flex items-center justify-center border border-slate-950"
             >
               {t.dealerChip}
             </span>
@@ -96,12 +96,12 @@ export function PlayerBadge({
             </span>
             {isDeclarer && (
               <Crown
-                className="w-3.5 h-3.5 text-amber-400 shrink-0"
+                className="w-3.5 h-3.5 text-emerald-300 shrink-0"
                 aria-label={t.declarerTitle}
               />
             )}
           </div>
-          <span className="text-[11px] font-medium text-amber-200/90 tabular-nums">
+          <span className="text-[11px] font-medium text-emerald-200/90 tabular-nums">
             {score > 0 ? `+${score}` : score} pts
           </span>
         </div>

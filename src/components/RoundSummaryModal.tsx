@@ -43,7 +43,7 @@ export function RoundSummaryModal({
       aria-label={t.modals.roundSummaryTitle(entry.roundNumber)}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
     >
-      <div className="w-full max-w-lg rounded-3xl bg-slate-950 border border-amber-400/30 shadow-2xl p-5 sm:p-6 animate-modal-pop">
+      <div className="w-full max-w-lg rounded-3xl bg-slate-950 border border-emerald-400/30 shadow-2xl p-5 sm:p-6 animate-modal-pop">
         <div className="flex items-center justify-between gap-3 mb-4">
           <div>
             <h2 className="text-lg sm:text-xl font-extrabold text-white">
@@ -52,7 +52,7 @@ export function RoundSummaryModal({
             <div className="flex items-center gap-2 text-xs text-slate-300 mt-1">
               <span>
                 {t.declarerTitle}:{" "}
-                <strong className="text-amber-300">
+                <strong className="text-emerald-300">
                   {t.players[entry.declarer]}
                 </strong>
               </span>
@@ -73,7 +73,7 @@ export function RoundSummaryModal({
             className={`px-3 py-1 rounded-full text-xs font-extrabold ${
               entry.contractType === "under"
                 ? "bg-sky-500/20 text-sky-300 border border-sky-400/30"
-                : "bg-orange-500/20 text-orange-300 border border-orange-400/30"
+                : "bg-rose-500/20 text-rose-300 border border-rose-400/30"
             }`}
           >
             {entry.contractType === "under" ? t.underLabel : t.overLabel} (
@@ -116,7 +116,7 @@ export function RoundSummaryModal({
                 return (
                   <tr
                     key={seat}
-                    className={seat === 0 ? "bg-amber-400/5" : "bg-transparent"}
+                    className={seat === 0 ? "bg-emerald-400/5" : "bg-transparent"}
                   >
                     <td className="py-2.5 px-3 font-bold text-white">
                       {t.players[seat]}
@@ -145,7 +145,7 @@ export function RoundSummaryModal({
                     >
                       {delta > 0 ? `+${delta}` : delta}
                     </td>
-                    <td className="py-2.5 px-3 text-end font-extrabold tabular-nums text-amber-200">
+                    <td className="py-2.5 px-3 text-end font-extrabold tabular-nums text-emerald-200">
                       {total > 0 ? `+${total}` : total}
                     </td>
                   </tr>
@@ -158,7 +158,7 @@ export function RoundSummaryModal({
         <button
           type="button"
           onClick={onNextRound}
-          className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm transition-colors cursor-pointer"
+          className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-sm transition-colors cursor-pointer"
         >
           {t.modals.nextRound}
           <ArrowRight className={`w-4 h-4 ${isRtl ? "rotate-180" : ""}`} />

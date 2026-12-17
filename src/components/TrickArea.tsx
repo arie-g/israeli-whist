@@ -77,7 +77,7 @@ export function TrickArea({
       {trickWinner !== null && (
         <div
           dir={language === "he" ? "rtl" : "ltr"}
-          className="mt-2 px-3.5 py-1 rounded-full bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold shadow-lg animate-card-enter"
+          className="mt-2 px-3.5 py-1 rounded-full bg-emerald-400 text-slate-950 text-xs sm:text-sm font-bold shadow-lg animate-card-enter"
         >
           {t.trickWinnerBanner(t.players[trickWinner])}
         </div>

@@ -22,7 +22,7 @@ export function RulesModal({ language, onClose }: RulesModalProps) {
       aria-label={t.modals.rulesTitle}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
     >
-      <div className="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-3xl bg-slate-950 border border-amber-400/30 shadow-2xl p-5 sm:p-6 animate-modal-pop">
+      <div className="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-3xl bg-slate-950 border border-emerald-400/30 shadow-2xl p-5 sm:p-6 animate-modal-pop">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-extrabold text-white">
             {t.modals.rulesTitle}
@@ -43,7 +43,7 @@ export function RulesModal({ language, onClose }: RulesModalProps) {
               key={sec.title}
               className="rounded-2xl bg-white/5 border border-white/10 p-4 space-y-2"
             >
-              <h3 className="font-bold text-amber-300">{sec.title}</h3>
+              <h3 className="font-bold text-emerald-300">{sec.title}</h3>
               {sec.body.map((para, idx) => (
                 <p key={idx} className="text-slate-300">
                   {para}
@@ -53,7 +53,7 @@ export function RulesModal({ language, onClose }: RulesModalProps) {
           ))}
 
           <div className="rounded-2xl bg-emerald-950/60 border border-emerald-400/20 p-4">
-            <h3 className="font-bold text-amber-300 mb-2">
+            <h3 className="font-bold text-emerald-300 mb-2">
               {t.modals.scoringExamplesTitle}
             </h3>
             <div className="grid sm:grid-cols-2 gap-2">
@@ -63,7 +63,7 @@ export function RulesModal({ language, onClose }: RulesModalProps) {
                   className="flex items-center justify-between px-3 py-2 rounded-xl bg-black/30 border border-white/10"
                 >
                   <span className="text-slate-200">{ex.scenario}</span>
-                  <span className="font-bold text-amber-300 tabular-nums">
+                  <span className="font-bold text-emerald-300 tabular-nums">
                     {ex.points}
                   </span>
                 </div>

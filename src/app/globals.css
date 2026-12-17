@@ -18,10 +18,10 @@ body {
     radial-gradient(circle at 50% 50%, var(--felt-center) 0%, var(--felt-mid) 58%, var(--felt-edge) 100%);
 }
 
-.gold-ring {
+.turn-ring {
   box-shadow:
-    0 0 0 2px rgba(245, 196, 81, 0.75),
-    0 0 20px rgba(245, 196, 81, 0.3);
+    0 0 0 2px rgba(52, 211, 153, 0.8),
+    0 0 20px rgba(52, 211, 153, 0.3);
 }
 
 @keyframes cardEnter {

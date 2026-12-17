@@ -30,7 +30,7 @@ export function ScoreboardModal({
       aria-label={t.modals.scoreboardTitle}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4"
     >
-      <div className="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-3xl bg-slate-950 border border-amber-400/30 shadow-2xl p-5 sm:p-6 animate-modal-pop">
+      <div className="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-3xl bg-slate-950 border border-emerald-400/30 shadow-2xl p-5 sm:p-6 animate-modal-pop">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-lg font-extrabold text-white">
             {t.modals.scoreboardTitle}
@@ -55,7 +55,7 @@ export function ScoreboardModal({
               <div className="text-xs text-slate-300 font-medium">
                 {t.players[seat]}
               </div>
-              <div className="text-lg font-extrabold text-amber-300 tabular-nums mt-0.5">
+              <div className="text-lg font-extrabold text-emerald-300 tabular-nums mt-0.5">
                 {cumulativeScores[seat] > 0
                   ? `+${cumulativeScores[seat]}`
                   : cumulativeScores[seat]}

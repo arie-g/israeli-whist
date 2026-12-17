@@ -257,7 +257,7 @@ export function WhistGame() {
               {t.appTitle}
             </span>
 
-            <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-amber-200 tabular-nums">
+            <span className="px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-emerald-200 tabular-nums">
               {t.roundLabel} {state.roundNumber}
               {state.settings.matchLength > 0
                 ? `/${state.settings.matchLength}`
@@ -279,7 +279,7 @@ export function WhistGame() {
                 className={`px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${
                   totalBids < 13
                     ? "bg-sky-500/20 text-sky-300 border-sky-400/35"
-                    : "bg-orange-500/20 text-orange-300 border-orange-400/35"
+                    : "bg-rose-500/20 text-rose-300 border-rose-400/35"
                 }`}
               >
                 {totalBids < 13 ? t.underLabel : t.overLabel} ({totalBids}/13)
@@ -300,7 +300,7 @@ export function WhistGame() {
               disabled={!state.lastTrick}
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-40 text-xs font-semibold text-white border border-white/10 transition-colors cursor-pointer"
             >
-              <History className="w-3.5 h-3.5 text-amber-300" />
+              <History className="w-3.5 h-3.5 text-emerald-300" />
               <span className="hidden sm:inline">{t.hud.lastTrick}</span>
             </button>
 
@@ -309,7 +309,7 @@ export function WhistGame() {
               onClick={() => setShowScoreboard(true)}
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white border border-white/10 transition-colors cursor-pointer"
             >
-              <Trophy className="w-3.5 h-3.5 text-amber-300" />
+              <Trophy className="w-3.5 h-3.5 text-emerald-300" />
               <span className="hidden sm:inline">{t.hud.scoreboard}</span>
             </button>
 
@@ -318,7 +318,7 @@ export function WhistGame() {
               onClick={() => setShowRules(true)}
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white border border-white/10 transition-colors cursor-pointer"
             >
-              <BookOpen className="w-3.5 h-3.5 text-amber-300" />
+              <BookOpen className="w-3.5 h-3.5 text-emerald-300" />
               <span className="hidden sm:inline">{t.hud.rules}</span>
             </button>
 
@@ -332,7 +332,7 @@ export function WhistGame() {
               }
               className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                 state.settings.speed === "fast"
-                  ? "bg-amber-400/20 border-amber-400/40 text-amber-200"
+                  ? "bg-emerald-400/20 border-emerald-400/40 text-emerald-200"
                   : "bg-white/10 hover:bg-white/20 border-white/10 text-slate-200"
               }`}
             >
@@ -350,7 +350,7 @@ export function WhistGame() {
               className="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/10 text-white transition-colors cursor-pointer"
             >
               {state.settings.soundEnabled ? (
-                <Volume2 className="w-4 h-4 text-amber-300" />
+                <Volume2 className="w-4 h-4 text-emerald-300" />
               ) : (
                 <VolumeX className="w-4 h-4 text-slate-400" />
               )}
@@ -460,9 +460,9 @@ export function WhistGame() {
             {state.phase === "all_pass_redeal" && (
               <div
                 dir={isRtl ? "rtl" : "ltr"}
-                className="max-w-sm rounded-2xl bg-slate-950/90 border border-amber-400/30 p-5 text-center shadow-2xl animate-modal-pop"
+                className="max-w-sm rounded-2xl bg-slate-950/90 border border-emerald-400/30 p-5 text-center shadow-2xl animate-modal-pop"
               >
-                <h2 className="text-base font-extrabold text-amber-300">
+                <h2 className="text-base font-extrabold text-emerald-300">
                   {t.phaseRedealTitle}
                 </h2>
                 <p className="text-xs text-slate-300 mt-1.5">
@@ -551,7 +551,7 @@ export function WhistGame() {
             {isHumanPlayTurn && (
               <span
                 dir={isRtl ? "rtl" : "ltr"}
-                className="px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold shadow animate-pulse"
+                className="px-3 py-1 rounded-full bg-emerald-400 text-slate-950 text-xs font-extrabold shadow animate-pulse"
               >
                 {t.yourTurn}
               </span>

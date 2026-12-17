@@ -31,7 +31,7 @@ export function SetupScreen({
       dir={isRtl ? "rtl" : "ltr"}
       className="min-h-screen felt-table flex items-center justify-center p-4 sm:p-6"
     >
-      <div className="w-full max-w-2xl rounded-3xl bg-slate-950/85 border border-amber-400/25 shadow-2xl backdrop-blur-xl p-6 sm:p-8 animate-modal-pop">
+      <div className="w-full max-w-2xl rounded-3xl bg-slate-950/85 border border-emerald-400/25 shadow-2xl backdrop-blur-xl p-6 sm:p-8 animate-modal-pop">
         {/* Header & Language Switcher */}
         <div className="flex flex-wrap items-start justify-between gap-4 mb-6">
           <div>
@@ -52,7 +52,7 @@ export function SetupScreen({
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
               {t.appTitle}
             </h1>
-            <p className="text-sm text-amber-300 font-medium">
+            <p className="text-sm text-emerald-300 font-medium">
               {t.appSubtitle}
             </p>
           </div>
@@ -78,7 +78,7 @@ export function SetupScreen({
               className="p-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white transition-colors cursor-pointer"
             >
               {settings.soundEnabled ? (
-                <Volume2 className="w-4 h-4 text-amber-300" />
+                <Volume2 className="w-4 h-4 text-emerald-300" />
               ) : (
                 <VolumeX className="w-4 h-4 text-slate-400" />
               )}
@@ -106,7 +106,7 @@ export function SetupScreen({
                     onClick={() => onUpdateSettings({ matchLength: len })}
                     className={`py-2 px-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                       active
-                        ? "bg-amber-400 text-slate-950 shadow"
+                        ? "bg-emerald-400 text-slate-950 shadow"
                         : "bg-white/10 text-slate-200 hover:bg-white/15"
                     }`}
                   >
@@ -131,7 +131,7 @@ export function SetupScreen({
                     onClick={() => onUpdateSettings({ speed: spd })}
                     className={`py-2 px-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                       active
-                        ? "bg-amber-400 text-slate-950 shadow"
+                        ? "bg-emerald-400 text-slate-950 shadow"
                         : "bg-white/10 text-slate-200 hover:bg-white/15"
                     }`}
                   >
@@ -150,7 +150,7 @@ export function SetupScreen({
           <button
             type="button"
             onClick={onStartMatch}
-            className="flex-1 flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg transition-colors cursor-pointer"
+            className="flex-1 flex items-center justify-center gap-2 py-3.5 px-5 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg transition-colors cursor-pointer"
           >
             <Play className="w-4 h-4 fill-current" />
             {t.setup.startGame}
@@ -170,7 +170,7 @@ export function SetupScreen({
 
         {/* Quick Rules Highlights */}
         <div className="rounded-2xl bg-emerald-950/60 border border-emerald-400/20 p-4">
-          <div className="flex items-center gap-1.5 text-xs font-bold text-amber-300 mb-2">
+          <div className="flex items-center gap-1.5 text-xs font-bold text-emerald-300 mb-2">
             <Sparkles className="w-3.5 h-3.5" />
             {t.setup.rulesSummaryTitle}
           </div>

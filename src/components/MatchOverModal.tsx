@@ -42,15 +42,15 @@ export function MatchOverModal({
       aria-label={t.modals.matchOverTitle}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-4"
     >
-      <div className="w-full max-w-md rounded-3xl bg-slate-950 border border-amber-400/40 shadow-2xl p-6 animate-modal-pop">
+      <div className="w-full max-w-md rounded-3xl bg-slate-950 border border-emerald-400/40 shadow-2xl p-6 animate-modal-pop">
         <div className="flex flex-col items-center text-center mb-5">
-          <div className="w-12 h-12 rounded-2xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center mb-3">
-            <Trophy className="w-6 h-6 text-amber-300" />
+          <div className="w-12 h-12 rounded-2xl bg-emerald-400/20 border border-emerald-400/40 flex items-center justify-center mb-3">
+            <Trophy className="w-6 h-6 text-emerald-300" />
           </div>
           <h2 className="text-xl font-extrabold text-white">
             {t.modals.matchOverTitle}
           </h2>
-          <p className="text-sm font-semibold text-amber-300 mt-1">
+          <p className="text-sm font-semibold text-emerald-300 mt-1">
             {t.modals.winnerBanner(winner.name, winner.score)}
           </p>
         </div>
@@ -61,7 +61,7 @@ export function MatchOverModal({
               key={row.seat}
               className={`flex items-center justify-between px-4 py-3 rounded-2xl border ${
                 idx === 0
-                  ? "bg-amber-400/15 border-amber-400/40"
+                  ? "bg-emerald-400/15 border-emerald-400/40"
                   : "bg-white/5 border-white/10"
               }`}
             >
@@ -69,7 +69,7 @@ export function MatchOverModal({
                 <span
                   className={`w-6 h-6 rounded-full text-xs font-black flex items-center justify-center ${
                     idx === 0
-                      ? "bg-amber-400 text-slate-950"
+                      ? "bg-emerald-400 text-slate-950"
                       : "bg-white/10 text-slate-300"
                   }`}
                 >
@@ -78,7 +78,7 @@ export function MatchOverModal({
                 <span className="font-bold text-white text-sm">{row.name}</span>
               </div>
               <div className="text-end">
-                <div className="font-extrabold text-amber-200 text-sm tabular-nums">
+                <div className="font-extrabold text-emerald-200 text-sm tabular-nums">
                   {row.score > 0 ? `+${row.score}` : row.score} pts
                 </div>
                 {lastRoundEntry && (
@@ -95,7 +95,7 @@ export function MatchOverModal({
           <button
             type="button"
             onClick={onPlayAgain}
-            className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm transition-colors cursor-pointer"
+            className="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-sm transition-colors cursor-pointer"
           >
             <RotateCcw className="w-4 h-4" />
             {t.modals.playAgain}

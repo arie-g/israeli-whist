@@ -27,7 +27,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${heebo.variable}`}>
-      <body className="antialiased bg-[#072619] text-slate-100 selection:bg-amber-400/30 selection:text-amber-100">
+      <body className="antialiased bg-[#072619] text-slate-100 selection:bg-emerald-400/30 selection:text-emerald-100">
         {children}
       </body>
     </html>
